@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Movimientos | Control financiero</title>
+
+    <link rel="stylesheet"
+          href="/compartido/bootstrap/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="/compartido/fontawesome/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="/proyectos/control_financiero/assets/css/estilos.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold"
+           href="/proyectos/control_financiero/index.php">
+            <i class="fa-solid fa-wallet me-2"></i>
+            Control financiero
+        </a>
+
+        <a href="/proyectos/control_financiero/index.php"
+           class="btn btn-outline-light btn-sm">
+            <i class="fa-solid fa-house me-1"></i>
+            Inicio
+        </a>
+    </div>
+</nav>
+
+<main class="container contenido">
+
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h1 class="fw-bold mb-1">Movimientos</h1>
+            <p class="text-secondary mb-0">
+                Registro de ingresos y gastos del negocio.
+            </p>
+        </div>
+
+        <a href="movimientos.php" class="btn btn-primary">
+            <i class="fa-solid fa-plus me-2"></i>
+            Nuevo movimiento
+        </a>
+
+    </div>
+
+    <!-- Resumen -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="icono-resumen">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <div>
+                    <p class="text-secondary mb-1">
+                        Saldo actual del negocio
+                    </p>
+
+                    <h3 class="fw-bold mb-0
+                        <?= (float)$saldo >= 0 ? 'text-success' : 'text-danger' ?>">
+                        $<?= number_format((float)$saldo, 2, ',', '.') ?>
+                    </h3>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="card">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="fa-solid fa-list me-2"></i>
+                Historial de movimientos
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <?php if (empty($movimientos)): ?>
+
+                <div class="text-center py-5">
+                    <i class="fa-solid fa-inbox fa-3x text-secondary mb-3"></i>
+                    <p class="text-secondary mb-0">
+                        No hay movimientos registrados.
+                    </p>
+                </div>
+
+            <?php else: ?>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <!-- <th>Fecha</th> -->
+                                <th>Concepto</th>
+                                <th class="text-center">Cantidad</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <?php foreach ($movimientos as $registro): ?>
+
+                                <?php
+                                    $cantidad = (float)$registro["cantidad"];
+                                    $esIngreso = $cantidad >= 0;
+                                ?>
+
+                                <tr>
+
+                                    <!-- <td class="text-nowrap">
+                                        <?= htmlspecialchars($registro["fecha"]) ?>
+                                    </td> -->
+
+                                    <td>
+                                        <?= htmlspecialchars($registro["concepto"] ?? "Sin concepto") ?>
+                                    </td>
+
+                                    <td class="text-end text-nowrap fw-bold
+                                        <?= $esIngreso ? 'text-success' : 'text-danger' ?>">
+
+                                        <?= $esIngreso ? '+' : '-' ?>
+                                        $<?= number_format(abs($cantidad), 2, ',', '.') ?>
+
+                                    </td>
+
+                                    <td class="text-center text-nowrap">
+
+                                        <a href="editar.php?id=<?= (int)$registro["id"] ?>"
+                                           class="btn btn-sm btn-outline-primary"
+                                           title="Editar">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+
+                                        <form action="eliminar.php"
+                                              method="POST"
+                                              class="d-inline"
+                                              onsubmit="return confirm('¿Deseas eliminar este movimiento?');">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="<?= (int)$registro["id"] ?>">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    title="Eliminar">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="/compartido/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
