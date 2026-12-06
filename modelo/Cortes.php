@@ -31,9 +31,14 @@ class Cortes {
 
     public function obtenerDetalle($corteId) {
 
-        $sql = "SELECT * FROM detalle_corte
-                WHERE corte_id = :corte_id
-                ORDER BY nombre_cuenta ASC";
+        $sql = "SELECT
+                dc.*,
+                c.imagen
+            FROM detalle_corte dc
+            LEFT JOIN cuentas c
+                ON c.id = dc.cuenta_id
+            WHERE dc.corte_id = :corte_id
+            ORDER BY dc.nombre_cuenta ASC";
 
         $consulta = $this->conexion->prepare($sql);
         $consulta->bindValue(":corte_id", $corteId, PDO::PARAM_INT);
