@@ -1,70 +1,157 @@
+
+<?php
+function escapar($valor) {
+    return htmlspecialchars((string) $valor, ENT_QUOTES, "UTF-8");
+}
+
+function moneda($valor) {
+    return "$" . number_format((float) $valor, 2, ",", ".");
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Historial de cortes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cortes | Control financiero</title>
+
+    <link rel="stylesheet" href="/compartido/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/compartido/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/proyectos/control_financiero/assets/css/estilos.css">
 </head>
+
 <body>
 
-    <h1>Historial de cortes financieros</h1>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold"
+           href="/proyectos/control_financiero/index.php">
+            <i class="fa-solid fa-wallet me-2"></i>
+            Control financiero
+        </a>
 
-    <a href="registrar.php">Registrar nuevo corte</a>
+        <a href="/proyectos/control_financiero/index.php"
+           class="btn btn-outline-light btn-sm">
+            <i class="fa-solid fa-house me-1"></i>
+            Inicio
+        </a>
+    </div>
+</nav>
 
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Fecha</th>
-                <th>Saldo del negocio</th>
-                <th>Total bancario</th>
-                <th>Saldo familiar</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
+<main class="container contenido">
 
-        <tbody>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Cortes</h1>
+            <p class="text-secondary mb-0">
+                Consulta los registros históricos de tus balances.
+            </p>
+        </div>
 
-            <?php if (empty($cortes)): ?>
+        <a href="../../controlador/cortes/registrar.php"
+           class="btn btn-primary">
+            <i class="fa-solid fa-plus me-2"></i>
+            Nuevo corte
+        </a>
+    </div>
 
-                <tr>
-                    <td colspan="6">No hay cortes registrados.</td>
-                </tr>
+    <?php if (!empty($error)): ?>
+        <div class="alert alert-danger">
+            <?= escapar($error) ?>
+        </div>
+    <?php endif; ?>
 
-            <?php else: ?>
+    <?php if (empty($cortes)): ?>
 
-                <?php foreach ($cortes as $registro): ?>
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fa-solid fa-chart-pie fa-3x text-secondary mb-3"></i>
+                <h5>No hay cortes registrados</h5>
+                <p class="text-secondary">
+                    Cuando registres un corte, aparecerá aquí.
+                </p>
 
-                    <tr>
-                        <td><?= (int) $registro["id"] ?></td>
+                <a href="../../controlador/cortes/registrar.php"
+                   class="btn btn-primary">
+                    Registrar primer corte
+                </a>
+            </div>
+        </div>
 
-                        <td><?= htmlspecialchars($registro["fecha"]) ?></td>
+    <?php else: ?>
 
-                        <td>
-                            $<?= number_format((float) $registro["saldo_negocio"], 2, ',', '.') ?>
-                        </td>
+        <div class="row g-4">
 
-                        <td>
-                            $<?= number_format((float) $registro["total_bancario"], 2, ',', '.') ?>
-                        </td>
+            <?php foreach ($cortes as $registro): ?>
 
-                        <td>
-                            $<?= number_format((float) $registro["saldo_familiar"], 2, ',', '.') ?>
-                        </td>
+                <div class="col-12 col-md-6 col-xl-4">
 
-                        <td>
-                            <a href="detalle.php?id=<?= (int) $registro["id"] ?>">
+                    <div class="card h-100">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h5 class="fw-bold mb-0">
+                                    Corte #<?= (int) $registro["id"] ?>
+                                </h5>
+
+                                <span class="badge text-bg-light">
+                                    <i class="fa-regular fa-calendar me-1"></i>
+                                    <?= date("d/m/Y", strtotime($registro["fecha"])) ?>
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-secondary small">
+                                    Saldo del negocio
+                                </div>
+                                <div class="fw-semibold fs-5">
+                                    <?= moneda($registro["saldo_negocio"]) ?>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="text-secondary small">
+                                    Total bancario
+                                </div>
+                                <div class="fw-semibold fs-5">
+                                    <?= moneda($registro["total_bancario"]) ?>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="mb-4">
+                                <div class="text-secondary small">
+                                    Saldo familiar
+                                </div>
+                                <div class="fw-bold fs-4 <?= (float) $registro["saldo_familiar"] >= 0 ? "text-success" : "text-danger" ?>">
+                                    <?= moneda($registro["saldo_familiar"]) ?>
+                                </div>
+                            </div>
+
+                            <a href="../../controlador/cortes/detalle.php?id=<?= (int) $registro["id"] ?>"
+                               class="btn btn-outline-primary w-100">
+                                <i class="fa-solid fa-eye me-2"></i>
                                 Ver detalle
                             </a>
-                        </td>
-                    </tr>
 
-                <?php endforeach; ?>
+                        </div>
+                    </div>
 
-            <?php endif; ?>
+                </div>
 
-        </tbody>
-    </table>
+            <?php endforeach; ?>
+
+        </div>
+
+    <?php endif; ?>
+
+</main>
+
+<script src="/compartido/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

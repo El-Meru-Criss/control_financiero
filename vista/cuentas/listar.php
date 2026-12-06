@@ -115,12 +115,19 @@ function escapar($valor) {
                                     $<?= number_format((float) $registro["saldo"], 2, ",", ".") ?>
                                 </div>
 
+				<!-- Estado -->
+
+				<!--
                                 <?php if ($registro["activa"]): ?>
                                     <span class="badge text-bg-success">Activa</span>
                                 <?php else: ?>
                                     <span class="badge text-bg-secondary">Inactiva</span>
                                 <?php endif; ?>
+				-->
+
                             </div>
+
+
 
                             <div class="d-flex justify-content-center gap-2 mt-auto">
 
