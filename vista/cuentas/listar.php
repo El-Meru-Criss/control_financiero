@@ -1,102 +1,204 @@
+
+<?php
+function escapar($valor) {
+    return htmlspecialchars((string) $valor, ENT_QUOTES, "UTF-8");
+}
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cuentas bancarias</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cuentas bancarias | Control financiero</title>
+
+    <link rel="stylesheet" href="/compartido/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/compartido/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/proyectos/control_financiero/assets/css/estilos.css">
 </head>
+
 <body>
 
-    <h1>Cuentas bancarias</h1>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold"
+           href="/proyectos/control_financiero/index.php">
+            <i class="fa-solid fa-wallet me-2"></i>
+            Control financiero
+        </a>
 
-    <a href="registrar.php">Registrar cuenta</a>
+        <a href="/proyectos/control_financiero/index.php"
+           class="btn btn-outline-light btn-sm">
+            <i class="fa-solid fa-house me-1"></i>
+            Inicio
+        </a>
+    </div>
+</nav>
 
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Imagen</th>
-                <th>Saldo actual</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
+<main class="container contenido">
 
-        <tbody>
-            <?php if (empty($cuentas)): ?>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-1">Cuentas bancarias</h1>
+            <p class="text-secondary mb-0">
+                Administra tus cuentas y consulta sus saldos actuales.
+            </p>
+        </div>
 
-                <tr>
-                    <td colspan="6">No hay cuentas registradas.</td>
-                </tr>
+        <a href="../../controlador/cuentas/registrar.php" class="btn btn-primary">
+            <i class="fa-solid fa-plus me-2"></i>
+            Nueva cuenta
+        </a>
+    </div>
 
-            <?php else: ?>
+    <?php if (!empty($error)): ?>
+        <div class="alert alert-danger">
+            <?= escapar($error) ?>
+        </div>
+    <?php endif; ?>
 
-                <?php foreach ($cuentas as $registro): ?>
-                    <tr>
-                        <td><?= (int) $registro["id"] ?></td>
+    <?php if (empty($cuentas)): ?>
 
-                        <td><?= htmlspecialchars($registro["nombre"]) ?></td>
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fa-solid fa-building-columns fa-3x text-secondary mb-3"></i>
+                <h5>No hay cuentas registradas</h5>
+                <p class="text-secondary">
+                    Registra tu primera cuenta bancaria.
+                </p>
+                <a href="../../controlador/cuentas/registrar.php"
+                   class="btn btn-primary">
+                    Registrar cuenta
+                </a>
+            </div>
+        </div>
 
-                        <td><?= htmlspecialchars($registro["imagen"] ?? "") ?></td>
+    <?php else: ?>
 
-                        <td>
-                            $<?= number_format((float) $registro["saldo"], 2, ',', '.') ?>
-                        </td>
+        <div class="row g-4">
 
-                        <td>
-                            <?= $registro["activa"] ? "Activa" : "Inactiva" ?>
-                        </td>
+            <?php foreach ($cuentas as $registro): ?>
 
-                        <td>
-                            <a href="editar.php?id=<?= (int) $registro["id"] ?>">
-                                Editar
-                            </a>
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
 
-                            <?php if ($registro["activa"]): ?>
+                    <div class="card h-100 text-center">
 
-				    <form method="POST"
-				          action="desactivar.php"
-				          style="display:inline;"
-				          onsubmit="return confirm('¿Desactivar esta cuenta?');">
+                        <div class="card-body d-flex flex-column p-4">
 
-				        <input type="hidden" name="id"
-				               value="<?= (int) $registro["id"] ?>">
+                            <h5 class="fw-bold mb-3">
+                                <?= escapar($registro["nombre"]) ?>
+                            </h5>
 
-				        <button type="submit">Desactivar</button>
-				    </form>
+                            <div class="d-flex align-items-center justify-content-center mb-3"
+                                 style="height:130px;">
 
-				<?php else: ?>
+                                <?php if (!empty($registro["imagen"])): ?>
 
-				    <form method="POST"
-				          action="reactivar.php"
-				          style="display:inline;">
+                                    <img
+                                        src="/proyectos/control_financiero/<?= escapar(ltrim($registro["imagen"], "/")) ?>"
+                                        alt="Logo de <?= escapar($registro["nombre"]) ?>"
+                                        style="max-width:100%;max-height:120px;object-fit:contain;"
+                                        onerror="this.style.display='none';"
+                                    >
 
-				        <input type="hidden" name="id"
-				               value="<?= (int) $registro["id"] ?>">
+                                <?php else: ?>
 
-				        <button type="submit">Reactivar</button>
-				    </form>
+                                    <i class="fa-solid fa-building-columns fa-4x text-secondary"></i>
 
-				<?php endif; ?>
+                                <?php endif; ?>
 
-                            <form method="POST"
-                                  action="eliminar.php"
-                                  style="display:inline;"
-                                  onsubmit="return confirm('¿Eliminar definitivamente esta cuenta?');">
+                            </div>
 
-                                <input type="hidden" name="id"
-                                       value="<?= (int) $registro["id"] ?>">
+                            <div class="mb-3">
+                                <div class="fs-5 fw-bold">
+                                    $<?= number_format((float) $registro["saldo"], 2, ",", ".") ?>
+                                </div>
 
-                                <button type="submit">Eliminar</button>
-                            </form>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
+                                <?php if ($registro["activa"]): ?>
+                                    <span class="badge text-bg-success">Activa</span>
+                                <?php else: ?>
+                                    <span class="badge text-bg-secondary">Inactiva</span>
+                                <?php endif; ?>
+                            </div>
 
-            <?php endif; ?>
-        </tbody>
-    </table>
+                            <div class="d-flex justify-content-center gap-2 mt-auto">
+
+                                <!-- Editar -->
+                                <a href="../../controlador/cuentas/editar.php?id=<?= (int) $registro["id"] ?>"
+                                   class="btn btn-outline-primary"
+                                   title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </a>
+
+                                <!-- Desactivar o reactivar -->
+                                <?php if ($registro["activa"]): ?>
+
+                                    <form method="POST"
+                                          action="../../controlador/cuentas/desactivar.php"
+                                          onsubmit="return confirm('¿Deseas desactivar esta cuenta?');">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="<?= (int) $registro["id"] ?>">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-warning"
+                                                title="Desactivar">
+                                            <i class="fa-solid fa-ban"></i>
+                                        </button>
+                                    </form>
+
+                                <?php else: ?>
+
+                                    <form method="POST"
+                                          action="../../controlador/cuentas/reactivar.php">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="<?= (int) $registro["id"] ?>">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-success"
+                                                title="Reactivar">
+                                            <i class="fa-solid fa-rotate-left"></i>
+                                        </button>
+                                    </form>
+
+                                <?php endif; ?>
+
+                                <!-- Eliminar -->
+                                <form method="POST"
+                                      action="../../controlador/cuentas/eliminar.php"
+                                      onsubmit="return confirm('¿Eliminar definitivamente esta cuenta?');">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="<?= (int) $registro["id"] ?>">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger"
+                                            title="Eliminar">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    <?php endif; ?>
+
+</main>
+
+<script src="/compartido/bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
