@@ -127,7 +127,7 @@
 
         <?php foreach ($detalles as $registro): ?>
 
-            <div class="card">
+            <div class="card w-100">
 
                 <div class="fila-cuenta">
 
