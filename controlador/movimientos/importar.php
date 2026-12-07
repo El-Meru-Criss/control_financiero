@@ -68,6 +68,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                             $numeroFila = 1;
 
+				$fechaImportacion = (new DateTimeImmutable(
+				    "now",
+				    new DateTimeZone("America/Bogota")
+				))->format("Y-m-d");
+
+
                             while (
                                 ($fila = fgetcsv($handle, 0, ",", '"', "")) !== false
                             ) {
@@ -95,30 +101,40 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                     continue;
                                 }
 
-                                if (
-                                    !preg_match(
-                                        '/^\d{4}-\d{2}-\d{2}$/',
-                                        $fecha
-                                    )
-                                ) {
-                                    $errores[] =
-                                        "Fila $numeroFila: fecha inválida.";
-                                    continue;
-                                }
+                                // Si la fecha está vacía, asignar la fecha de importación.
+				if ($fecha === "") {
 
-                                $partes = explode("-", $fecha);
+				    $fecha = $fechaImportacion;
 
-                                if (
-                                    !checkdate(
-                                        (int)$partes[1],
-                                        (int)$partes[2],
-                                        (int)$partes[0]
-                                    )
-                                ) {
-                                    $errores[] =
-                                        "Fila $numeroFila: fecha inexistente.";
-                                    continue;
-                                }
+				} else {
+
+				    // Validar formato.
+				    if (
+				        !preg_match(
+				            '/^\d{4}-\d{2}-\d{2}$/',
+				            $fecha
+				        )
+				    ) {
+				        $errores[] =
+				            "Fila $numeroFila: fecha inválida.";
+				        continue;
+				    }
+
+				    // Validar que la fecha exista.
+				    $partes = explode("-", $fecha);
+
+				    if (
+				        !checkdate(
+				            (int)$partes[1],
+				            (int)$partes[2],
+				            (int)$partes[0]
+				        )
+				    ) {
+				        $errores[] =
+				            "Fila $numeroFila: fecha inexistente.";
+				        continue;
+				    }
+				}
 
                                 if ((float)$cantidad == 0) {
                                     $errores[] =

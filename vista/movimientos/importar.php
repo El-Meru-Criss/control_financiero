@@ -121,8 +121,8 @@ foreach ($registros as $registro) {
                     <div class="alert alert-info">
                         <i class="fa-solid fa-circle-info me-2"></i>
 
-                        Los movimientos se registrarán con fecha
-                        <strong>06/12/2026</strong>.
+                        Los movimientos sin fecha se registrarán con fecha de
+                        <strong>HOY</strong> Si no la tienen.
                     </div>
 
                     <button type="submit" class="btn btn-primary">
@@ -201,7 +201,7 @@ foreach ($registros as $registro) {
 
                 <p class="mb-0">
                     Fecha asignada:
-                    <strong>06/12/2026</strong>
+                    <strong>HOY</strong>
                 </p>
 
             </div>
@@ -242,7 +242,9 @@ foreach ($registros as $registro) {
                                         ) ?>
                                     </td>
 
-                                    <td>06/12/2026</td>
+                                    	<td>
+					    <?= date("d/m/Y", strtotime($registro["fecha"])) ?>
+					</td>
 
                                     	<td class="text-end fw-semibold <?= (float)$registro["cantidad"] >= 0 ? 'text-success' : 'text-danger' ?>">
 					    <?= (float)$registro["cantidad"] < 0 ? '- ' : '' ?>$
