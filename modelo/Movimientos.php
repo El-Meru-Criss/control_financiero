@@ -23,12 +23,29 @@ class Movimientos {
         return $consulta->execute();
     }
 
-    public function listar() {
+    	public function listar($limite, $desplazamiento) {
 
-        $sql = "SELECT * FROM movimientos ORDER BY fecha DESC, id DESC";
+	    $sql = "SELECT * FROM movimientos
+	            ORDER BY fecha DESC, id DESC
+	            LIMIT :limite OFFSET :desplazamiento";
 
-        return $this->conexion->query($sql)->fetchAll(PDO::FETCH_ASSOC);
-    }
+	    $consulta = $this->conexion->prepare($sql);
+
+	    $consulta->bindValue(":limite", $limite, PDO::PARAM_INT);
+	    $consulta->bindValue(":desplazamiento", $desplazamiento, PDO::PARAM_INT);
+
+	    $consulta->execute();
+
+	    return $consulta->fetchAll(PDO::FETCH_ASSOC);
+	}
+
+
+	public function contar() {
+
+	    $sql = "SELECT COUNT(*) FROM movimientos";
+
+	    return (int)$this->conexion->query($sql)->fetchColumn();
+	}
 
     public function obtener($id) {
 

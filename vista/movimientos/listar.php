@@ -82,11 +82,28 @@
     <div class="card">
 
         <div class="card-header bg-white py-3">
-            <h5 class="mb-0 fw-bold">
-                <i class="fa-solid fa-list me-2"></i>
-                Historial de movimientos
-            </h5>
-        </div>
+
+	    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+	        <h5 class="mb-0 fw-bold">
+
+	            <i class="fa-solid fa-list me-2"></i>
+
+	            Historial de movimientos
+
+	        </h5>
+
+	        <span class="text-secondary small">
+	            Mostrando
+	            <?= $totalMovimientos > 0 ? $desplazamiento + 1 : 0 ?>
+	            -
+	            <?= min($desplazamiento + count($movimientos), $totalMovimientos) ?>
+	            de <?= $totalMovimientos ?> movimientos
+	        </span>
+
+	    </div>
+
+	</div>
 
         <div class="card-body p-0">
 
@@ -179,6 +196,63 @@
                 </div>
 
             <?php endif; ?>
+
+		<?php if ($totalPaginas > 1): ?>
+
+		<div class="p-3 border-top">
+
+		    <nav aria-label="Paginación de movimientos">
+
+		        <ul class="pagination justify-content-center flex-wrap mb-0">
+
+		            <!-- Anterior -->
+		            <li class="page-item <?= $pagina <= 1 ? 'disabled' : '' ?>">
+
+		                <a class="page-link"
+		                   href="?pagina=<?= $pagina - 1 ?>">
+
+		                    Anterior
+
+		                </a>
+
+		            </li>
+
+	            <!-- Números -->
+	            <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
+
+	                <li class="page-item <?= $pagina === $i ? 'active' : '' ?>">
+
+	                    <a class="page-link"
+	                       href="?pagina=<?= $i ?>">
+
+	                        <?= $i ?>
+
+	                    </a>
+
+	                </li>
+
+	            <?php endfor; ?>
+
+		            <!-- Siguiente -->
+		            <li class="page-item <?= $pagina >= $totalPaginas ? 'disabled' : '' ?>">
+
+		                <a class="page-link"
+		                   href="?pagina=<?= $pagina + 1 ?>">
+
+		                    Siguiente
+
+		                </a>
+
+		            </li>
+
+		        </ul>
+
+		    </nav>
+
+		</div>
+
+		<?php endif; ?>
+
 
         </div>
     </div>
