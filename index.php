@@ -120,6 +120,32 @@
             </a>
         </div>
 
+	<!-- Cortes -->
+	<div class="col-12 col-md-6 col-lg-4">
+	    <a href="controlador/movimientos/gestion_archivos.php"
+	       class="text-decoration-none text-dark enlace-tarjeta">
+
+	        <div class="card card-menu h-100">
+	            <div class="card-body text-center p-4">
+
+	                <div class="mb-3">
+	                    <i class="fa-solid fa-file-export fa-3x text-primary"></i>
+	                </div>
+
+	                <h5 class="card-title">
+	                    Importar/Exportar
+	                </h5>
+
+	                <p class="card-text text-muted">
+	                    Importa y exporta los movimientos de tu negocio.
+	                </p>
+
+	            </div>
+	        </div>
+
+	    </a>
+	</div>
+
     </div>
 
 </main>
