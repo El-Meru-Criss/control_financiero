@@ -199,57 +199,68 @@
 
 		<?php if ($totalPaginas > 1): ?>
 
-		<div class="p-3 border-top">
+		    <?php
+		    // Calcular el grupo de cinco páginas.
+		    $inicioGrupo = (int)(floor(($pagina - 1) / 5) * 5) + 1;
+		    $finGrupo = min($inicioGrupo + 4, $totalPaginas);
+		    ?>
 
-		    <nav aria-label="Paginación de movimientos">
+		    <div class="p-3 border-top">
 
-		        <ul class="pagination justify-content-center flex-wrap mb-0">
+		        <nav aria-label="Paginación de movimientos">
 
-		            <!-- Anterior -->
-		            <li class="page-item <?= $pagina <= 1 ? 'disabled' : '' ?>">
+		            <ul class="pagination justify-content-center flex-wrap mb-0">
 
-		                <a class="page-link"
-		                   href="?pagina=<?= $pagina - 1 ?>">
+		                <!-- Primera página -->
+		                <li class="page-item <?= $pagina == 1 ? 'disabled' : '' ?>">
+		                    <a class="page-link" href="?pagina=1" aria-label="Primera página">
+		                        <i class="fa-solid fa-angles-left"></i>
+		                    </a>
+		                </li>
 
-		                    Anterior
+		                <!-- Página anterior -->
+		                <li class="page-item <?= $pagina == 1 ? 'disabled' : '' ?>">
+		                    <a class="page-link"
+		                       href="?pagina=<?= max(1, $pagina - 1) ?>"
+		                       aria-label="Página anterior">
+		                        <i class="fa-solid fa-angle-left"></i>
+		                    </a>
+		                </li>
 
-		                </a>
+		                <!-- Cinco páginas -->
+		                <?php for ($i = $inicioGrupo; $i <= $finGrupo; $i++): ?>
 
-		            </li>
+		                    <li class="page-item <?= $pagina == $i ? 'active' : '' ?>">
+		                        <a class="page-link" href="?pagina=<?= $i ?>">
+		                            <?= $i ?>
+		                        </a>
+		                    </li>
 
-	            <!-- Números -->
-	            <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
+		                <?php endfor; ?>
 
-	                <li class="page-item <?= $pagina === $i ? 'active' : '' ?>">
+		                <!-- Página siguiente -->
+		                <li class="page-item <?= $pagina == $totalPaginas ? 'disabled' : '' ?>">
+		                    <a class="page-link"
+		                       href="?pagina=<?= min($totalPaginas, $pagina + 1) ?>"
+		                       aria-label="Página siguiente">
+		                        <i class="fa-solid fa-angle-right"></i>
+		                    </a>
+		                </li>
 
-	                    <a class="page-link"
-	                       href="?pagina=<?= $i ?>">
+		                <!-- Última página -->
+		                <li class="page-item <?= $pagina == $totalPaginas ? 'disabled' : '' ?>">
+		                    <a class="page-link"
+		                       href="?pagina=<?= $totalPaginas ?>"
+		                       aria-label="Última página">
+		                        <i class="fa-solid fa-angles-right"></i>
+		                    </a>
+		                </li>
 
-	                        <?= $i ?>
+		            </ul>
 
-	                    </a>
+		        </nav>
 
-	                </li>
-
-	            <?php endfor; ?>
-
-		            <!-- Siguiente -->
-		            <li class="page-item <?= $pagina >= $totalPaginas ? 'disabled' : '' ?>">
-
-		                <a class="page-link"
-		                   href="?pagina=<?= $pagina + 1 ?>">
-
-		                    Siguiente
-
-		                </a>
-
-		            </li>
-
-		        </ul>
-
-		    </nav>
-
-		</div>
+		    </div>
 
 		<?php endif; ?>
 
