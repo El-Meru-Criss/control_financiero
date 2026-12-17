@@ -15,7 +15,7 @@ El proyecto está desarrollado con PHP nativo y MariaDB, utilizando una estructu
 - **HTML5:** estructura de las páginas.
 - **CSS3:** estilos personalizados.
 - **JavaScript:** interactividad y funcionalidades del lado del cliente.
-- **Bootstrap:** diseño adaptable (responsive) y componentes de interfaz.
+- **Bootstrap v5.3.3:** diseño adaptable (responsive) y componentes de interfaz.
 - **Font Awesome 6.7.2:** iconografía.
 
 ### Servidor y entorno de desarrollo
