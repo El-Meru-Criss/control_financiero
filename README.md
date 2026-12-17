@@ -1,4 +1,3 @@
-# control_financiero
 # Control Financiero
 
 Aplicación web para el registro y control de los ingresos, gastos y saldos bancarios de un negocio. Permite consultar movimientos, administrar cuentas bancarias, realizar cortes financieros y conservar un historial de los saldos registrados.
