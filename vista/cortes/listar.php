@@ -125,18 +125,43 @@ function moneda($valor) {
 
                             <div class="mb-4">
                                 <div class="text-secondary small">
-                                    Saldo familiar
+                                    Saldo
                                 </div>
                                 <div class="fw-bold fs-4 <?= (float) $registro["saldo_familiar"] >= 0 ? "text-success" : "text-danger" ?>">
                                     <?= moneda($registro["saldo_familiar"]) ?>
                                 </div>
                             </div>
 
-                            <a href="../../controlador/cortes/detalle.php?id=<?= (int) $registro["id"] ?>"
-                               class="btn btn-outline-primary w-100">
-                                <i class="fa-solid fa-eye me-2"></i>
-                                Ver detalle
-                            </a>
+                            	<div class="d-flex gap-2">
+
+				    <a href="../../controlador/cortes/detalle.php?id=<?= (int) $registro["id"] ?>"
+				       class="btn btn-outline-primary flex-grow-1">
+
+				        <i class="fa-solid fa-eye me-2"></i>
+				        Ver detalle
+
+				    </a>
+
+				    <form action="../../controlador/cortes/eliminar.php"
+				          method="POST"
+				          onsubmit="return confirm('¿Estás seguro de eliminar este corte y todos sus detalles? Esta acción no se puede deshacer.');">
+
+				        <input type="hidden"
+				               name="id"
+				               value="<?= (int) $registro["id"] ?>">
+
+				        <button type="submit"
+				                class="btn btn-outline-danger"
+				                title="Eliminar corte"
+				                aria-label="Eliminar corte">
+
+				            <i class="fa-solid fa-trash"></i>
+
+				        </button>
+
+				    </form>
+
+				</div>
 
                         </div>
                     </div>

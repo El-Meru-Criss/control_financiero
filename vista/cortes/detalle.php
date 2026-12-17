@@ -111,7 +111,7 @@
         <div class="col-12 col-md-4">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-secondary small">Saldo familiar</div>
+                    <div class="text-secondary small">Saldo</div>
                     <h5 class="fw-bold <?= (float) $corte["saldo_familiar"] >= 0 ? "text-success" : "text-danger" ?>">
                         $<?= number_format((float) $corte["saldo_familiar"], 2, ",", ".") ?>
                     </h5>

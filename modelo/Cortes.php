@@ -152,4 +152,19 @@ class Cortes {
             throw $e;
         }
     }
+
+	//Eliminar un corte
+
+	public function eliminar($id) {
+
+    		$sql = "DELETE FROM cortes WHERE id = :id";
+
+	    	$consulta = $this->conexion->prepare($sql);
+
+	    	$consulta->bindValue(":id", $id, PDO::PARAM_INT);
+
+	    	return $consulta->execute();
+
+	}
+
 }
